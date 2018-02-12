@@ -265,7 +265,7 @@ public void testIsPositiveWithNegativeNumber() {
 ```
 A teszt lefedettség itt is _100%_, de hiányzik a határérték (egyenlőség vizsgálata) vizsgálata. A PIT mutáció így elbukik. A _ConditionalsBoundaryMutator_ mutációval (mely az if kifejezésben a >= jelet > jelre cseréli) a teszt továbbra is sikeres. Négy mutációból 3 _KILLED_ (ez azt jelenti, hogy a mutáció után a teszt sikertelen, tehát jó a teszt, nem verhető át) és 1 _SURVIVED_, tehát sikeres a teszt az _isPositive_ hibás eredménye ellenére.
 
-![picture alt](https://github.com/zlaval/Testing/blob/master/pit2.png "Pit result")
+![picture alt](https://github.com/zlaval/blog/blob/master/img/pit2.png "Pit result")
 
 A tényleges teljes lefedettség eléréséhez vizsgáljuk meg a határesetet:
 ```java
