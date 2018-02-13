@@ -18,19 +18,19 @@ Vágjunk is bele!
 
 Első lépés, az IntelliJ elindítása, itt válasszuk az New Project opciót. Mivel a Spring Boot initializer integrálva van a fejlesztőkörnyezetbe, így egyszerűen csak kattintsunk a **Spring Initializr** opcióra. (Aki más fejlesztőeszközt használ, megteheti ezt a [spring.io](http://start.spring.io/) oldalon, majd importálhatja a letöltött projekt vázat)
 
-[![picture alt](https://javadevzed.files.wordpress.com/2017/02/9c6e4-1.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/9c6e4-1.png)
+![picture alt](2.png "diagram")
 
 Ha az első lépésen túljutottunk, felkonfigurálhatjuk a programunkat. Gradlet használunk a függőségek kezelésére és az építésre. Group és Artifact azonosítókról később, most legyen a Group az package struktúránk, az Artifact pedig a projekt neve. Packaging-et állítsuk jar-ra, embedded (alkalmazásba csomagolt) Tomcat szerveren fogjuk futtatni az alkalmazást, így nem kell külön webservert telepíteni, majd az alkalmazást deployolni rá. A többit beállítást a csatolt képről puskázhatjátok.
 
-[![picture alt](https://javadevzed.files.wordpress.com/2017/02/bbf4b-2.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/bbf4b-2.png)
+![picture alt](3.png "diagram")
 
 Következő lépésben kiválaszthatjuk az alkalmazásunk által használt java csomagokat.
 
-[![picture alt](https://javadevzed.files.wordpress.com/2017/02/06577-3.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/06577-3.png)
+![picture alt](4.png "diagram")
 
 Ha minden jól ment, a következő képernyő fogad minket:
 
-[![picture alt](https://javadevzed.files.wordpress.com/2017/02/984ec-4.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/984ec-4.png)
+![picture alt](5.png "diagram")
 
 Gratulálok, van egy futtatható projektünk. Most jön a programozás. Valósítsuk meg a saját mini alkalmazásunkat. A következő részben lépésről-lépésre fogunk haladni, és folyamatosan kipróbáljuk az elkészült részeket. 
 
@@ -57,16 +57,16 @@ A @SpringUI annotáció gondoskodik az osztály automatikus detektálhatóságá
  
 Indítsuk el az alkalmazást. Ennek legegyszerűbb módja, ha az IntelliJ jobb felső sarkában kiválasztjuk a futtatás menüpont Edit Configurations lenyílóját.
 
-[![](https://javadevzed.files.wordpress.com/2017/02/790cc-5.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/790cc-5.png)
+![picture alt](6.png "diagram")
 
 Itt kiválasztjuk Spring Boot configurationt, majd beállítjuk a futtatni kívánt osztályunkat.
 
-[![](https://javadevzed.files.wordpress.com/2017/02/80528-image2b008.png?w=300)](https://javadevzed.files.wordpress.com/2017/02/80528-image2b008.png)
-[![](https://javadevzed.files.wordpress.com/2017/02/5ca23-image2b010.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/5ca23-image2b010.png)
+![picture alt](7.png "diagram")
+![picture alt](8.png "diagram")
 
 Ha megvagyunk mentjük és az ugyancsak a jobb felső sarokban lévő ikonnal elindítjuk a programot.
 
-[![](https://javadevzed.files.wordpress.com/2017/02/0f004-image2b10.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/0f004-image2b10.png)
+![picture alt](9.png "diagram")
 
 **2, Adatbázis** 
 
@@ -90,11 +90,11 @@ Konfiguráljuk be az adatbázisunkat. A Spring Boot szerencsére ezt is leegysze
   
   Az alkalmazás indulása után böngészhetjük is az [adatbázis](http://localhost:8080/h2-console/) tartalmát. (Ne felejtsük el beállítani a jdbc url-t) Jelenleg még nem lesz egyetlen táblánk sem.
   
-  [![](https://javadevzed.files.wordpress.com/2017/02/6a85c-image2b013.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/6a85c-image2b013.png)
+  ![picture alt](10.png "diagram")
   
   Készítsünk táblát az autóink tárolásához. Az alábbi diagramon láthatjuk a tábla vázlatát.
   
-  [![](https://javadevzed.files.wordpress.com/2017/02/0a4da-dbterv.png?w=281) ](https://javadevzed.files.wordpress.com/2017/02/0a4da-dbterv.png)
+  ![picture alt](11.png "diagram")
   
   Hozzunk létre egy domain nevű package-et és ebben egy Car nevű osztályt. Ez lesz a modellünk. Car objektumokba kerül beolvasásra az adatbázisunk Car táblájának tartalma.
     
@@ -140,7 +140,8 @@ spring.jpa.properties.hibernate.hbm2ddl.auto=create-drop \
 ``` 
 
 A beállítás megmondja a Hibernate-nek, hogy minden indításnál hozza létre az adatbázisban az entitásainkból (jelen esetben a Car osztályból) a táblákat. Éles környezetben, valódi adatbázissal ezt állítsuk validate értékre. Ha most újraindítjuk az alkalmazásunkat, és belépünk az adatbázis kezelő felületre, láthatjuk hogy megjelent ott a Car nevű táblánk.
-[![](https://javadevzed.files.wordpress.com/2017/02/08120-image2b13.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/08120-image2b13.png)
+
+![picture alt](12.png "diagram")
 
 Töltsük fel adattal az adatbázisunkat. A resources könyvtárban hozzunk létre egy import.sql nevű filet a következő tartalommal:
  
@@ -207,7 +208,7 @@ Létrehozunk a gridet, melynek konstruktorában átadunk egy BeanItemContainert,
 
 Indítsuk el a programot, a [képernyőn](http://localhost:8080/) láthatjuk a gridünket.
 
-[![](https://javadevzed.files.wordpress.com/2017/02/545e2-image2b2.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/545e2-image2b2.png)
+![picture alt](13.png "diagram")
 
 Tüntessük el az Id mezőt és állítsunk be magyar nyelvű oszlopcimkéket, valamint az oszlopsorrendet is alakítsuk olvashatóbbá. 
 
@@ -270,7 +271,7 @@ A CarUi osztályunkból távolítsuk ki a CarRepository interface használatát,
 
 Még el kell készítenünk a CarService implementációját, de előtte egy rövid kitérő, miért van szükségünk az interfacere és miért az interfacet injektáljuk. Szeparáció szempontjából hasznos, hisz a mögötte lévő implementáció könnyen cserélhető, így lazábban kapcsolt lesz a rendszerünk. A másik fontos dolog, a Spring az általunk írt, @Transactional-lel annotált osztályból egy proxy osztályt hoz létre, ami a metódusok hívása előtt és után megfuttatja a tranzakcióba foglaláshoz szükséges műveleteket(around advice). Ha az osztályon kívülről több metódust hívunk, akkor mindegyik külön tranzakcióba kerül, hisz az osztályba való behívás indítja és a metódus visszatérése zárja a tranzakciót, ahogy az alábbi ábrán is látható:
 
-[![](https://javadevzed.files.wordpress.com/2017/02/b4eef-transaction.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/b4eef-transaction.png)
+![picture alt](14.png "diagram")
 
 A service packageben hozzunk létre egy CarServiceImpl osztályt, amely megvalósítja a CarService interfacet. 
     
@@ -313,7 +314,7 @@ Tegyük a grid sorait szerkeszthetővé:
 
 Dupla kattintással az adott sorra, a sor szerkeszthetővé válik.
 
-[![](https://javadevzed.files.wordpress.com/2017/02/4f58f-image2b017.png?w=300) ](https://javadevzed.files.wordpress.com/2017/02/4f58f-image2b017.png)
+![picture alt](15.png "diagram")
 
 Következő lépésként a mentést kell megírnunk.
  
