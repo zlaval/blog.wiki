@@ -3,7 +3,7 @@ Az írás az [alábbi bejegyzés](https://github.com/zlaval/blog/wiki/Java-8-%E2
 A leggyakrabban használt műveletekhez a java biztosítja a funkcionális interfaceket.
 Ezekkel könnyedén adhatunk át különböző műveleteket a metódusainknak. Nézzük meg a főbb típusokat. 
  
-**Supplier <T>** 
+**Supplier\<T>** 
  
 Visszaad egy, a generikus típusban megadott típusú objektumot. Előre legyártott, vagy új objektumot is biztosíthatunk a segítségével. 
 Az interface egyetlen get() metódust tartalmaz. 
@@ -30,7 +30,7 @@ Supplier<IntStream> intStremaSupplier= () ->
                         .map(i -> i * 10);
 ```    
 
-**Predicate <T>** 
+**Predicate\<T>** 
 
 Boolean visszatérési értékű, egy bemenő paraméterrel rendelkező funkciót reprezentál. 
     
@@ -50,7 +50,7 @@ oddIntPredicate.test(11);  //true
 A negate megfordítja a logikát (exp => !exp). Az and() és or() metódusok segítségével Predicate-eket fűzhetünk 
 össze a megfelelő logikai operátornak megfelelően. 
 
-**Function <T,R>** 
+**Function<T,R>** 
 
 Egy T típusú bemenő paramétert fogad és egy R típussal tér vissza. Gyakorlatilag a megadott logikával T objektumból R objektumot állít elő. 
     
@@ -115,7 +115,7 @@ A Function interface három default metódust tartalmaz, melyek visszatérési �
   2. compose: egy functiont vár bemenetként amit az adott function elé fűz
   3. andThen: egy functiont vár bemenetként amit az adott function után fűz
 
-**Consumer <T>** 
+**Consumer\<T>** 
 
 Egy bemeneten végrehajtott műveletet reprezentál, nincs visszatérési értéke. 
     
@@ -126,7 +126,9 @@ consumer.accept("hello világ");
 
 A consumer egy stringet vár, melyet kiír a képernyőre. 
 
-**BinaryOperator <T>** Két T típusú bemenő paraméterrel és T típusú visszatérési értékkel rendelkező műveletet reprezentál. 
+**BinaryOperator\<T>** 
+
+Két T típusú bemenő paraméterrel és T típusú visszatérési értékkel rendelkező műveletet reprezentál. 
     
 ```java     
 BinaryOperator<Integer> binaryOperator = (a, b) -> a * b;
@@ -137,4 +139,4 @@ binaryOperator.apply(3, 5);
 Érdemes megnézni a java.util.function csomagot, sok hasznos interface található benne az itt bemuattottak mellett.
 A következő bejegyzésben megnézzük miért is jó és hogyan használjuk a gyakorlatban a functional interfaceket. 
  
- A forráskód letölthető [innen](https://github.com/zlaval/FunctionalAndLambda).
+A forráskód letölthető [innen](https://github.com/zlaval/FunctionalAndLambda).
