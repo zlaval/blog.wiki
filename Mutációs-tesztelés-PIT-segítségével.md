@@ -99,7 +99,7 @@ A forráskód megtalálható [GitHubon ](https://github.com/zlaval/PitTestDemo)
 
 Futtatáshoz a következő parancsot használjuk: 
 ```text
-mvn clean package org.pitest:pitest-maven:mutationCoverage [/code] 
+mvn clean package org.pitest:pitest-maven:mutationCoverage 
 ```
 
 A PIT dokumentációja elérhető a [hivatalos oldalon](http://pitest.org/).
