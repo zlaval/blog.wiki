@@ -7,23 +7,23 @@ String value = someBoolean == true ? something : whatever;
 Látszólag ugyanúgy működik mint egy _if_ kifejezés, de nézzük meg, mi a különbség a kettő között. 
     
 ```java     
-    Object value = null;
-    
-        if (true) {
-          value = new Integer(10);
-        } else {
-          value = new Double(10);
-        }
-    
-    System.out.println(value);
+Object value = null;
+
+    if (true) {
+      value = new Integer(10);
+    } else {
+      value = new Double(10);
+    }
+
+System.out.println(value);
 ```    
 
 Az eredmény _10_ lesz, ahogy vártuk. Írjuk át a kifejezést ternary operátorra: 
     
- ```java    
-    Object value = true ? new Integer(10) : new Double(10);
-    
-    System.out.println(value);
+```java    
+Object value = true ? new Integer(10) : new Double(10);
+
+System.out.println(value);
 ```        
 
 Az eredmény ebben az esetben meglepő módon _10.0_ lesz és _Double_ típusú. 
@@ -38,12 +38,12 @@ A fenti linken található táblázatok részletesen leírják a lehetséges ese
 Ez alapján nézzük meg, mi történik, ha az első értékünk null. 
     
 ```java     
-    Integer nullInt = null;
-    
-    Object value = true ? nullInt : new Double(10);
-    
-    System.out.println(value);
- ```       
+Integer nullInt = null;
+
+Object value = true ? nullInt : new Double(10);
+
+System.out.println(value);
+```       
 
 Azt várnánk, hogy a _value_ értéke _null_ lesz, ám ehelyett a következő hibaüzenetet kapjuk: 
 
