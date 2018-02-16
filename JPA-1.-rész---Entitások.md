@@ -66,13 +66,13 @@ nyelvet több programozó is ismer és egy programozó több nyelvet is megtanul
 
 Jpa-ban a kapcsolatokat irányuk alapján két csoportba soroljuk:
  
----
-
 **Unidirectional** : egyirányú kapcsolat. Csak a tulajdonos oldalon jelenik meg a kapcsolt entitás. 
 A _programming_language_ táblával ilyen irányú kapcsolatot alakítunk ki. 
 
 **Bidirectional** : kétirányú kapcsolat. Mindkét oldalon megjelenik a kapcsolat, az inverz oldalon csak jelöljük, 
 ki a kapcsolat tulajdonosa ( _mappedBy_ beállítással) 
+
+---
 
 Az entitások tervezésénél először kiemeljük a közös mezőket, 
 ezek az _id, version, created_at_ és _updated_at_. Ezeket kiszervezzük egy ősosztályba.
