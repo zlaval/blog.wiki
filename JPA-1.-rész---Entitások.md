@@ -17,7 +17,7 @@ A JPA entitások az adatbázis táblák leképezései Java osztályokká.
 Az _EntityManager_ kezeli az entitások életciklusát a _Persistance Context_ ben. 
 
 Ezek a következők lehetnek: 
----
+
 **New/Transient:** új entitás, még nincs adatbázisba mentve. 
 
 **Managed/Persistenet:** mentett entitás, melyet az _EntityManager_ kezel.
@@ -27,8 +27,10 @@ Az objektum változások nem lesznek az adatbázisba mentve, míg az entitást k
 
 **Removed** : az entitás eltávolításra kerül az adatbázisból, az _EntityManager_ sem kezeli többé. 
 
-Entitások között - a táblákhoz hasonlóan - összesen négyféle leképezést használhatunk:
 ---
+
+Entitások között - a táblákhoz hasonlóan - összesen négyféle leképezést használhatunk:
+
 **@OneToOne** : 1-1 kapcsolat. Egy programozóhoz csak egy cím tartozhat és egy címhez csak egy programozó. 
  
 **@OneToMany** : 1-n kapcsolat. Egy programozóhoz n darab telefon tartozhat, de egy telefonnak csak egy tulajdonosa lehet. 
@@ -62,8 +64,10 @@ de 1-1 kapcsolatot szimulálunk).
 A _programmer_ és a _programming_language_ tábla n-n kapcsolatban áll, hisz egy programozási 
 nyelvet több programozó is ismer és egy programozó több nyelvet is megtanulhat. 
 
-Jpa-ban a kapcsolatokat irányuk alapján két csoportba soroljuk: 
+Jpa-ban a kapcsolatokat irányuk alapján két csoportba soroljuk:
+ 
 ---
+
 **Unidirectional** : egyirányú kapcsolat. Csak a tulajdonos oldalon jelenik meg a kapcsolt entitás. 
 A _programming_language_ táblával ilyen irányú kapcsolatot alakítunk ki. 
 
