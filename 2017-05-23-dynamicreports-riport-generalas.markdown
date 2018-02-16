@@ -19,67 +19,67 @@ public class ReportRow {
 A riport összeállítása mindössze pár sor: 
     
 ```java     
-public class ReportGenerator {
-
-    public static void main(String[] args) {
-    
-        try (OutputStream outputStream = new FileOutputStream("report.pdf")) {
-    
-            StyleBuilder boldCentered = stl.style()
-                    .bold()
-                    .setHorizontalTextAlignment(HorizontalTextAlignment.CENTER);
-    
-            StyleBuilder columnTitleStyle = stl.style(boldCentered)
-                    .setBorder(stl.pen1Point())
-                    .setBackgroundColor(Color.LIGHT_GRAY);
-    
-            TextColumnBuilder<Integer> salaryColumnBuilder =
-                    Columns.column("Salary", "salary", DataTypes.integerType());
-    
-            TextColumnBuilder<String> nameColumnBuilder =
-                    Columns.column("Name", "name", DataTypes.stringType());
-    
-            Bar3DChartBuilder salaryChart = cht.bar3DChart()
-                    .setTitle("Salary")
-                    .setCategory(nameColumnBuilder)
-                    .addSerie(cht.serie(salaryColumnBuilder));
-    
-            report()
-                    .setColumnTitleStyle(columnTitleStyle)
-                    .highlightDetailEvenRows()
-                    .title(cmp.text("Salary").setStyle(boldCentered))
-                    .columns(
-                            nameColumnBuilder,
-                            Columns.column("Job", "job", DataTypes.stringType()),
-                            Columns.column("Address", "address", DataTypes.stringType()),
-                            salaryColumnBuilder
-                    )
-                    .subtotalsAtSummary(sbt.sum(salaryColumnBuilder))
-                    .summary(salaryChart)
-                    .setDataSource(reportData())
-                    .toPdf(outputStream);
-    
-        } catch (DRException | IOException e) {
-            throw new RuntimeException(e);
-        }
-    
-    }
-
-    private static List<ReportRow> reportData() {
-        List<ReportRow> rows = new LinkedList<>();
-
-        rows.add(ReportRow.builder()
-                .address("Budapest")
-                .job("Developer")
-                .name("Gipsz Jakab")
-                .salary(2100)
-                .build());
-
-        [...]
-
-        return rows;
-    }
-}
+01    public class ReportGenerator {
+02    
+03        public static void main(String[] args) {
+04        
+05            try (OutputStream outputStream = new FileOutputStream("report.pdf")) {
+06        
+07                StyleBuilder boldCentered = stl.style()
+08                        .bold()
+09                        .setHorizontalTextAlignment(HorizontalTextAlignment.CENTER);
+10        
+11                StyleBuilder columnTitleStyle = stl.style(boldCentered)
+12                        .setBorder(stl.pen1Point())
+13                        .setBackgroundColor(Color.LIGHT_GRAY);
+14        
+15                TextColumnBuilder<Integer> salaryColumnBuilder =
+16                        Columns.column("Salary", "salary", DataTypes.integerType());
+17        
+18                TextColumnBuilder<String> nameColumnBuilder =
+19                        Columns.column("Name", "name", DataTypes.stringType());
+20        
+21                Bar3DChartBuilder salaryChart = cht.bar3DChart()
+22                        .setTitle("Salary")
+23                        .setCategory(nameColumnBuilder)
+24                        .addSerie(cht.serie(salaryColumnBuilder));
+25        
+26                report()
+27                        .setColumnTitleStyle(columnTitleStyle)
+28                        .highlightDetailEvenRows()
+29                        .title(cmp.text("Salary").setStyle(boldCentered))
+30                        .columns(
+31                                nameColumnBuilder,
+32                                Columns.column("Job", "job", DataTypes.stringType()),
+33                                Columns.column("Address", "address", DataTypes.stringType()),
+34                                salaryColumnBuilder
+35                        )
+36                        .subtotalsAtSummary(sbt.sum(salaryColumnBuilder))
+37                        .summary(salaryChart)
+38                        .setDataSource(reportData())
+39                        .toPdf(outputStream);
+40        
+41            } catch (DRException | IOException e) {
+42                throw new RuntimeException(e);
+43            }
+44        
+45        }
+46    
+47        private static List<ReportRow> reportData() {
+48            List<ReportRow> rows = new LinkedList<>();
+49    
+50            rows.add(ReportRow.builder()
+51                    .address("Budapest")
+52                    .job("Developer")
+53                    .name("Gipsz Jakab")
+54                    .salary(2100)
+55                    .build());
+56    
+57            [...]
+58    
+59            return rows;
+60        }
+61    }
 ```    
 
 **[7. - 13. sor]** 
