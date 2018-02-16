@@ -29,7 +29,7 @@ Az _@EnableEurekaServer_ annotáció gondoskodik az Eureka szerver felkonfigurá
 Készítsük el a resources mappába az _application.yml_ fájlt és állítsuk be az Eureka szerver portját 8010-re. 
 
 ```yaml
-server: port: 8010 [/code] 
+server: port: 8010
 ``` 
 
 Készítsük el a _bootstrap.properties_ (vagy .yml) fájlt a resources mappában a következő tartalommal:
