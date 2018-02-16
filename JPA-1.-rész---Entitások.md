@@ -17,7 +17,7 @@ A JPA entitások az adatbázis táblák leképezései Java osztályokká.
 Az _EntityManager_ kezeli az entitások életciklusát a _Persistance Context_ ben. 
 
 Ezek a következők lehetnek: 
-
+---
 **New/Transient:** új entitás, még nincs adatbázisba mentve. 
 
 **Managed/Persistenet:** mentett entitás, melyet az _EntityManager_ kezel.
@@ -27,8 +27,8 @@ Az objektum változások nem lesznek az adatbázisba mentve, míg az entitást k
 
 **Removed** : az entitás eltávolításra kerül az adatbázisból, az _EntityManager_ sem kezeli többé. 
 
-Entitások között - a táblákhoz hasonlóan - összesen négyféle leképezést használhatunk (a példákban használt táblákat lásd lejjebb):
- 
+Entitások között - a táblákhoz hasonlóan - összesen négyféle leképezést használhatunk:
+---
 **@OneToOne** : 1-1 kapcsolat. Egy programozóhoz csak egy cím tartozhat és egy címhez csak egy programozó. 
  
 **@OneToMany** : 1-n kapcsolat. Egy programozóhoz n darab telefon tartozhat, de egy telefonnak csak egy tulajdonosa lehet. 
@@ -37,7 +37,9 @@ Entitások között - a táblákhoz hasonlóan - összesen négyféle leképezé
 
 **@ManyToMany** : n-n kapcsolat. Egy programozó n programozási nyelvet tanulhatott és egy programozási nyelvet n programozó ismerhet.
  
-A _FetchType_ leírja a kapcsolt mezők viselkedését betöltésnél. Két értéke lehet, Lazy és Eager. @ _ManyToOne_ és @ _OneToOne_ kapcsolat 
+--- 
+ 
+A _FetchType_ leírja a kapcsolt mezők viselkedését betöltésnél. Két értéke lehet, Lazy és Eager. @_ManyToOne_ és @_OneToOne_ kapcsolat 
 esetén az érték Eager, egyéb esetben Lazy. Természetesen átállítható, pl: _@OneToOne(fetch = FetchType.LAZY)_. 
 Eager esetén a kapcsolt entitás is betöltésre az eredetileg kért entitás betöltésével egy időben, míg Lazy esetén csak az első hivatkozáskor.
 
@@ -61,7 +63,7 @@ A _programmer_ és a _programming_language_ tábla n-n kapcsolatban áll, hisz e
 nyelvet több programozó is ismer és egy programozó több nyelvet is megtanulhat. 
 
 Jpa-ban a kapcsolatokat irányuk alapján két csoportba soroljuk: 
-
+---
 **Unidirectional** : egyirányú kapcsolat. Csak a tulajdonos oldalon jelenik meg a kapcsolt entitás. 
 A _programming_language_ táblával ilyen irányú kapcsolatot alakítunk ki. 
 
@@ -230,7 +232,7 @@ programmer.id | programming_language.id
 2 | 5  
 2 | 7  
 
-A @ _JoinTable_ annotáció leírja a kapcsólótábla nevét, valamint az azonosítókat tároló oszlopokat is megadja. 
+A @_JoinTable_ annotáció leírja a kapcsólótábla nevét, valamint az azonosítókat tároló oszlopokat is megadja. 
 A _programmer_ tábla _id_ mezője a _programmer_id_ mezőben, a _programming_language_ táblájé pedig a _prog_lang_id_ mezőben tárolódik. 
     
 ```java    
