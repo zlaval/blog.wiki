@@ -28,11 +28,15 @@ public class EurekaServerApplication {
 Az _@EnableEurekaServer_ annotáció gondoskodik az Eureka szerver felkonfigurálásáról és elindításáról. 
 Készítsük el a resources mappába az _application.yml_ fájlt és állítsuk be az Eureka szerver portját 8010-re. 
 
-[code] server: port: 8010 [/code] 
+```yaml
+server: port: 8010 [/code] 
+``` 
 
 Készítsük el a _bootstrap.properties_ (vagy .yml) fájlt a resources mappában a következő tartalommal:
  
-[code] spring.application.name=car-creator-eureka [/code]
+```yaml
+spring.application.name=car-creator-eureka 
+``` 
   
 A _bootstrap.properties_ az alkalmazás parent _application context_ jének bootstrap fázisában feldolgozásra kerül,
 így az indulási paramétereket (pl honnan vegye a konfigurációs fájlt...) is befolyásolhatjuk. 
