@@ -193,9 +193,7 @@ Az @_Entity_ annotáció jelzi, hogy az osztály egy entitás.
 A @_Table_ annotáció megadja a táblát, amelyet az entitás leképez. Alapesetben az osztály neve alapján próbálja meg feloldani a táblát, 
 de a _name_ beállítással megadhatjuk a leképezendő tábla nevét. 
 
-A @_Basic_ annotáció - hasonlóan a 
-
-@_Column_ -hoz - egy mező - oszlop összerendelést jelez, minimális beállítási lehetőségekkel. 
+A @_Basic_ annotáció - hasonlóan a @_Column_ -hoz - egy mező - oszlop összerendelést jelez, minimális beállítási lehetőségekkel. 
 Például nem adhatjuk meg a mező adatbázisbeli nevét, az adatbázisban kötelezően a mezővel megegyező néven kell szerepelnie az oszlopnak. 
 
 A @_Type_ egy Hibernate specifikus annotáció. Segítségével megadhatjuk, milyen típusú adatbázis mezőre képezze le a Javaban használt típust.
