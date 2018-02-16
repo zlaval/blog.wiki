@@ -4,4 +4,4 @@
    * Konfig szerver
    * Euréka
 2. JPA
-  * Entitások
+   * Entitások
