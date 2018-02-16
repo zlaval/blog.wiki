@@ -223,7 +223,7 @@ hisz mindkét oldalon n darab _id_ tartozhat az adott rekordhoz, ezért egy köz
 _programmer_ _id_ -ját és a _programming_languages_ _id_ -ját is. Pl:  
 
 programmer.id | programming_language.id  
----|---  
+:---:|:---:  
 1 | 4  
 1 | 6  
 1 | 9  
