@@ -2,8 +2,8 @@ Jinq segítségével típusbiztos adatbázis lekérdezéseket írhatunk Java nye
 Az adatbázist Java gyűjtemény streamként reprezentálja, melyen a megszokott műveleteket hajthatjuk végre 
 (szűrés, csoportosítás stb). A Jinq az utasításokból SQL lekérdezést generál, melyet végrehajtva a kívánt adatokhoz juthatunk.
 
-_Az alábbi táblázatok a hivatalos dokumentációból lettek átemelve.
-_ A Jinq adott Java típusokon a következő műveleteket képes értelmezni és lefordítani:  
+_Az alábbi táblázatok a hivatalos dokumentációból lettek átemelve._ 
+A Jinq adott Java típusokon a következő műveleteket képes értelmezni és lefordítani:  
 
 Java típus | Támogatott műveletek  
 ---|---  
