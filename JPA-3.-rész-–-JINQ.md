@@ -31,8 +31,8 @@ ZonedDateTime | isBefore(), isAfter(), isEqual()
 
 A következő metódusok az alábbi JPQL utasítássá fordulnak:  
 
-Java |  | Fordított utasítás  
----|---|---  
+Java | Fordított utasítás  
+---|---  
 Math.abs() BigDecimal.abs() BigInteger.abs()  | ABS()  
 Math.sqrt()  | SQRT()  
 int % | MOD()  
