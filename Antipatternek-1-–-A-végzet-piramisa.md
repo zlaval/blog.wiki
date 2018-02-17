@@ -1,7 +1,6 @@
-Régi probléma a programozásban többszintű beágyazásoknál, például callbackeknél, elágazásoknál, streameknél az egyre és egyre 
-jobbra tartó behúzások sorozata. Sajnos könnyen belefuthatunk hasonló, több tucat soros kódokba. 
+Régi probléma a programozásban többszintű beágyazásoknál, például callbackeknél, elágazásoknál, streameknél az egyre és egyre jobbra tartó behúzások sorozata. Sajnos könnyen belefuthatunk hasonló, több tucat soros kódokba. 
 Ebben az esetben a kód jobb oldala a piramisok lépcsőzetes falára hasonlít, innen kapta a Pyramid of Doom (A végzet piramisa) nevet. 
-Ezen kódot nehéz olvasni és értelmezni. Nézzünk egy kisebb példát (ha valaki szeretné, távolítsa el a 
+Az ilyen kódot nehéz olvasni és értelmezni. Nézzünk egy kisebb példát (ha valaki szeretné, távolítsa el a 
 _myPlace_ és _myFavoriteVillage_ változókat és helyettesítse be a generátorokat a konstruktorokba a még szörnyűbb eredmény érdekében). 
     
 ```java    
