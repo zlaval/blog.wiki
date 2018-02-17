@@ -37,20 +37,20 @@ Gratulálok, van egy futtatható projektünk. Most jön a programozás. Valósí
 **1, Kezdetleges UI létrehozása.** 
 
 Hozzunk létre egy view nevű package-et és benne a CarUi osztályt. 
-    
+
 ```java    
-    @SpringUI
-    @Theme("valo")
-    public class CarUi extends UI {
-    
-        @Override
-        protected void init(final VaadinRequest request) {
-            final VerticalLayout layout = new VerticalLayout();
-            final Label label = new Label("Hello World");
-            layout.addComponent(label);
-            setContent(layout);
-        }
+@SpringUI
+@Theme("valo")
+public class CarUi extends UI {
+
+    @Override
+    protected void init(final VaadinRequest request) {
+        final VerticalLayout layout = new VerticalLayout();
+        final Label label = new Label("Hello World");
+        layout.addComponent(label);
+        setContent(layout);
     }
+}
 ```    
 
 A @SpringUI annotáció gondoskodik az osztály automatikus detektálhatóságáról és a bean konfigurációról, valamint megadja a bean scopeját (VaadinSession). Az init() függvényben létrehozunk egy Layoutot, amihez hozzáadjuk a 'Hello word' szöveget tartalmazó labelt.
@@ -88,47 +88,47 @@ Konfiguráljuk be az adatbázisunkat. A Spring Boot szerencsére ezt is leegysze
  spring.h2.console.enabled=true
  ``` 
   
-  Az alkalmazás indulása után böngészhetjük is az [adatbázis](http://localhost:8080/h2-console/) tartalmát. (Ne felejtsük el beállítani a jdbc url-t) Jelenleg még nem lesz egyetlen táblánk sem.
-  
-  ![picture alt](https://github.com/zlaval/blog/blob/master/img/10.png "diagram")
-  
-  Készítsünk táblát az autóink tárolásához. Az alábbi diagramon láthatjuk a tábla vázlatát.
-  
-  ![picture alt](https://github.com/zlaval/blog/blob/master/img/11.png "diagram")
-  
-  Hozzunk létre egy domain nevű package-et és ebben egy Car nevű osztályt. Ez lesz a modellünk. Car objektumokba kerül beolvasásra az adatbázisunk Car táblájának tartalma.
+Az alkalmazás indulása után böngészhetjük is az [adatbázis](http://localhost:8080/h2-console/) tartalmát. (Ne felejtsük el beállítani a jdbc url-t) Jelenleg még nem lesz egyetlen táblánk sem.
+
+![picture alt](https://github.com/zlaval/blog/blob/master/img/10.png "diagram")
+
+Készítsünk táblát az autóink tárolásához. Az alábbi diagramon láthatjuk a tábla vázlatát.
+
+![picture alt](https://github.com/zlaval/blog/blob/master/img/11.png "diagram")
+
+Hozzunk létre egy domain nevű package-et és ebben egy Car nevű osztályt. Ez lesz a modellünk. Car objektumokba kerül beolvasásra az adatbázisunk Car táblájának tartalma.
     
 ```java     
-    @Getter
-    @Setter
-    @Entity
-    @Table(name = "Car")
-    public class Car {
-    
-        @Id
-        @GeneratedValue
-        @Column(name = "id", nullable = false, unique = true)
-        private Long id;
-    
-        @Basic
-        private String manufacturer;
-    
-        @Basic
-        private String type;
-    
-        @Column(unique = true)
-        private String licencePlate;
-    
-        @Basic
-        private String color;
-    
-        @Basic
-        private Integer capacity;
-    
-        @Basic
-        private LocalDate dateOfManufacture;
-    
-    }
+@Getter
+@Setter
+@Entity
+@Table(name = "Car")
+public class Car {
+
+    @Id
+    @GeneratedValue
+    @Column(name = "id", nullable = false, unique = true)
+    private Long id;
+
+    @Basic
+    private String manufacturer;
+
+    @Basic
+    private String type;
+
+    @Column(unique = true)
+    private String licencePlate;
+
+    @Basic
+    private String color;
+
+    @Basic
+    private Integer capacity;
+
+    @Basic
+    private LocalDate dateOfManufacture;
+
+}
 ```   
 
 Az osztályunk egy Car nevű táblából táplálkozik. Jpa annotációk segítségével írjuk le a kapcsolatokat az osztály és a tábla között. @Basic a változót mappeli a megfelelő adatbázis mezőhöz. A @Column hasonló, de konfigurálható a mezőnév és sok más apróság. Az @Id és a @GeneratedValue annotációkkal elérjük, hogy az id mező automatikusan töltődjön és ez legyen az elsődleges azonosítója a rekordnak. JPA-ról később részletes bejegyzést készítek. A Lombok @Getter és @Setter annotációi létrehozzák a mezők publikus getter/settereit. Ennek megfelelő IDE támogatásához telepítsük az IntelliJ pluginjai közül a lombok plugint.
@@ -146,7 +146,7 @@ A beállítás megmondja a Hibernate-nek, hogy minden indításnál hozza létre
 Töltsük fel adattal az adatbázisunkat. A resources könyvtárban hozzunk létre egy import.sql nevű filet a következő tartalommal:
  
  ```sql
- insert into car (id,manufacturer,type,color,capacity,licence_plate) values (1,'Ford','Focus','Blue',1600,'ABC123'); 
+insert into car (id,manufacturer,type,color,capacity,licence_plate) values (1,'Ford','Focus','Blue',1600,'ABC123'); 
  ``` 
  
  A script automatikusan megfut ha a Hibernate hbm2dll beállítása create vagy create-drop. Ezzel el is készült az adatbázisunk. 
@@ -156,11 +156,11 @@ Töltsük fel adattal az adatbázisunkat. A resources könyvtárban hozzunk lét
  
  Készítsünk egy repository package-et és benne egy CarRepository interfacet. 
     
- ```java    
-    @Transactional(propagation = Propagation.MANDATORY)
-    public interface CarRepository extends JpaRepository<Car, Long> {
-    
-    }
+```java    
+@Transactional(propagation = Propagation.MANDATORY)
+public interface CarRepository extends JpaRepository<Car, Long> {
+
+}
 ```
     
 
@@ -172,37 +172,37 @@ JpaRepository-ból származik az interfaceünk. Az ebből származó interfaceke
 
 A CarUi osztályunkat alakítsuk át úgy, hogy az adatbázisban lévő sorokat jelenítse meg a képernyőn. Injectáljuk be a CarRepository interfacet a CarUi osztályba (ezt később refaktoráljuk, nem jó dizájn, ha a megjelenítési réteg ismeri az adatelérési réteget, de most tesztelni megfelelő lesz). 
     
- ```java    
-    @Autowired
-    private CarRepository carRepository;
-  ```   
+```java    
+@Autowired
+private CarRepository carRepository;
+```   
 
 Építsük fel a listánkat. A Vaadin Grid osztályát fogjuk használni. A [linken](http://demo.vaadin.com/sampler/#ui/grids-and-trees/grid/features) online kipróbálhatjuk ezt, és a többi Vaadin komponenst is. Deklaráljunk egy carGrid nevű metódust a CarUi osztályunkban, majd a layout.addComponent metódusban hívjuk meg. 
     
- ```java    
-    @SpringUI
-    @Theme("valo")
-    public class CarUi extends UI {
-    
-        @Autowired
-        private CarRepository carRepository;
-    
-        @Override
-        protected void init(final VaadinRequest request) {
-            final VerticalLayout layout = new VerticalLayout();
-            layout.addComponent(carGrid());
-            setContent(layout);
-        }
-    
-        private Grid carGrid() {
-            final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carRepository.findAll());
-            final Grid grid = new Grid(carBeanItemContainer);
-            grid.setSizeFull();
-            return grid;
-        }
-    
+```java    
+@SpringUI
+@Theme("valo")
+public class CarUi extends UI {
+
+    @Autowired
+    private CarRepository carRepository;
+
+    @Override
+    protected void init(final VaadinRequest request) {
+        final VerticalLayout layout = new VerticalLayout();
+        layout.addComponent(carGrid());
+        setContent(layout);
     }
-   ```    
+
+    private Grid carGrid() {
+        final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carRepository.findAll());
+        final Grid grid = new Grid(carBeanItemContainer);
+        grid.setSizeFull();
+        return grid;
+    }
+
+}
+```    
 
 Létrehozunk a gridet, melynek konstruktorában átadunk egy BeanItemContainert, ami egy grid által használt tároló az entitásainkhoz. Ezt a carRepository interfaceünk findAll metódusával töltjük, amely visszaadja az összes rekordot az adatbázisunkból. 
 
@@ -213,7 +213,7 @@ Indítsuk el a programot, a [képernyőn](http://localhost:8080/) láthatjuk a g
 Tüntessük el az Id mezőt és állítsunk be magyar nyelvű oszlopcimkéket, valamint az oszlopsorrendet is alakítsuk olvashatóbbá. 
 
  ```java
-  grid.removeColumn("id");
+grid.removeColumn("id");
 ```
  
  A BeanItemContainer datasource-szal rendelkező grideknél az oszlopokra a T típusú entitás (esetünkben Car) mezőivel hivatkozhatunk.
@@ -221,19 +221,19 @@ Tüntessük el az Id mezőt és állítsunk be magyar nyelvű oszlopcimkéket, v
   Kérjük el a fejlécet és írjuk át az oszlopok neveit. 
     
 ```java   
-    final Grid.HeaderRow headerRow = grid.getDefaultHeaderRow();
-    headerRow.getCell("manufacturer").setText("Márka");
-    headerRow.getCell("type").setText("Típus");
-    headerRow.getCell("licencePlate").setText("Rendszám");
-    headerRow.getCell("color").setText("Szín");
-    headerRow.getCell("capacity").setText("Hengerűrtartalom");
-    headerRow.getCell("dateOfManufacture").setText("Gyártás dátuma");
+final Grid.HeaderRow headerRow = grid.getDefaultHeaderRow();
+headerRow.getCell("manufacturer").setText("Márka");
+headerRow.getCell("type").setText("Típus");
+headerRow.getCell("licencePlate").setText("Rendszám");
+headerRow.getCell("color").setText("Szín");
+headerRow.getCell("capacity").setText("Hengerűrtartalom");
+headerRow.getCell("dateOfManufacture").setText("Gyártás dátuma");
 ```   
 
 Már csak a sorrendet kell módosítanunk, melyet a következőképpen tehetjük meg: 
 
 ```java
-    grid.setColumnOrder("manufacturer", "type", "color", "capacity", "dateOfManufacture", "licencePlate"); 
+grid.setColumnOrder("manufacturer", "type", "color", "capacity", "dateOfManufacture", "licencePlate"); 
 ```
 
 **5, Service (Üzleti logikai) réteg** 
@@ -243,15 +243,15 @@ A megjelenítési és adatelérési rétegek közé létrehozunk egy új rétege
  Készítsünk egy újabb package-et service néven. Majd itt hozzunk létre egy CarService interfacet. 
     
 ```java     
-    public interface CarService {
-    
-        List<Car> findAll();
-    
-        Car save(Car car);
-    
-        void delete(Car car);
-    
-    }
+public interface CarService {
+
+    List<Car> findAll();
+
+    Car save(Car car);
+
+    void delete(Car car);
+
+}
 ```   
 
 Három metódust definiálunk, amelyek az alapvető adatbázis műveleteinket írják le.
@@ -259,14 +259,14 @@ Három metódust definiálunk, amelyek az alapvető adatbázis műveleteinket í
 A CarUi osztályunkból távolítsuk ki a CarRepository interface használatát, és helyette injektáljuk a CarService interfacet. 
     
 ```java     
-    -@Autowired
-    -private CarRepository carRepository;
-    
-    +@Autowired
-    +private CarService carService;
-    
-    -final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carRepository.findAll());
-    +final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carService.findAll());
+-@Autowired
+-private CarRepository carRepository;
+
++@Autowired
++private CarService carService;
+
+-final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carRepository.findAll());
++final BeanItemContainer<Car> carBeanItemContainer = new BeanItemContainer<>(Car.class, carService.findAll());
 ```    
 
 Még el kell készítenünk a CarService implementációját, de előtte egy rövid kitérő, miért van szükségünk az interfacere és miért az interfacet injektáljuk. Szeparáció szempontjából hasznos, hisz a mögötte lévő implementáció könnyen cserélhető, így lazábban kapcsolt lesz a rendszerünk. A másik fontos dolog, a Spring az általunk írt, @Transactional-lel annotált osztályból egy proxy osztályt hoz létre, ami a metódusok hívása előtt és után megfuttatja a tranzakcióba foglaláshoz szükséges műveleteket(around advice). Ha az osztályon kívülről több metódust hívunk, akkor mindegyik külön tranzakcióba kerül, hisz az osztályba való behívás indítja és a metódus visszatérése zárja a tranzakciót, ahogy az alábbi ábrán is látható:
@@ -276,30 +276,30 @@ Még el kell készítenünk a CarService implementációját, de előtte egy rö
 A service packageben hozzunk létre egy CarServiceImpl osztályt, amely megvalósítja a CarService interfacet. 
     
 ```java     
-    @Service
-    @Transactional
-    public class CarServiceImpl implements CarService {
-    
-        @Autowired
-        private CarRepository carRepository;
-    
-        @Override
-        @Transactional(readOnly = true)
-        public List<Car> findAll() {
-            return carRepository.findAll();
-        }
-    
-        @Override
-        public Car save(final Car car) {
-            return carRepository.save(car);
-        }
-    
-        @Override
-        public void delete(final Car car) {
-            carRepository.delete(car);
-        }
-    
+@Service
+@Transactional
+public class CarServiceImpl implements CarService {
+
+    @Autowired
+    private CarRepository carRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Car> findAll() {
+        return carRepository.findAll();
     }
+
+    @Override
+    public Car save(final Car car) {
+        return carRepository.save(car);
+    }
+
+    @Override
+    public void delete(final Car car) {
+        carRepository.delete(car);
+    }
+
+}
 ```    
 
 Ahogy látható, az osztályunk egyelőre csak a repository interfaceünket hívja, de itt valósíthatjuk meg az üzleti logikáinkat (pl: a hengerűrtartalomból kalkulálhatunk adó kategóriát...). Az egyetlen új dolog a @Service annotáció, mely auto detektálhatóvá teszi az osztályt a Spring classpath scanje számára, így automatikusan példányosodik és konfigurálódik. A @Transactional pedig a fent leírt módon gondoskodik a metódushívások atomivá tételéről. (A readonly=true property jelzi, hogy az adott tranzakcióban csak olvasás történik az adatbázisból) 
@@ -309,7 +309,7 @@ Ahogy látható, az osztályunk egyelőre csak a repository interfaceünket hív
 Tegyük a grid sorait szerkeszthetővé: 
     
 ```java    
-    grid.setEditorEnabled(true);
+grid.setEditorEnabled(true);
 ```     
 
 Dupla kattintással az adott sorra, a sor szerkeszthetővé válik.
@@ -321,20 +321,20 @@ Következő lépésként a mentést kell megírnunk.
 Készítünk egy CommitHandlert, amit a jobb oldali Save gombra kötünk: 
     
 ```java    
-    private FieldGroup.CommitHandler saveAction() {
-            return new FieldGroup.CommitHandler() {
-                @Override
-                public void preCommit(FieldGroup.CommitEvent commitEvent) throws FieldGroup.CommitException {
-    
-                }
-    
-                @Override
-                public void postCommit(FieldGroup.CommitEvent commitEvent) throws FieldGroup.CommitException {
-                    BeanItem<Car> bi = (BeanItem<Car>) commitEvent.getFieldBinder().getItemDataSource();
-                    carService.save(bi.getBean());
-                }
-            };
-    }
+private FieldGroup.CommitHandler saveAction() {
+    return new FieldGroup.CommitHandler() {
+        @Override
+        public void preCommit(FieldGroup.CommitEvent commitEvent) throws FieldGroup.CommitException {
+
+        }
+
+        @Override
+        public void postCommit(FieldGroup.CommitEvent commitEvent) throws FieldGroup.CommitException {
+            BeanItem<Car> bi = (BeanItem<Car>) commitEvent.getFieldBinder().getItemDataSource();
+            carService.save(bi.getBean());
+        }
+    };
+}
 ```     
 
 A Save gomb megnyomásakor kivesszük az adott rekordot a gridből, majd a serviceünk save metódusát meghívva elmentjük. 
@@ -349,13 +349,13 @@ Szeretnénk sorokat is felvinni. A grid fejlécébe felveszünk egy gombot, amel
 A carGrid metódus grid változóját emeljük ki osztályszintre. Hozzuk létre az addButtonToCarGridHeader metódust, melyet a carGrid metódusból hívunk meg. 
     
 ```java     
-    private void addButtonToCarGridHeader() {
-            Grid.HeaderRow extraHeader = grid.prependHeaderRow();
-            extraHeader.join("manufacturer", "type", "color", "capacity", "dateOfManufacture", "licencePlate");
-            HorizontalLayout buttonLayout = new HorizontalLayout();
-            buttonLayout.addComponents(newCarButton());
-            extraHeader.getCell("manufacturer").setComponent(buttonLayout);
-    }
+private void addButtonToCarGridHeader() {
+    Grid.HeaderRow extraHeader = grid.prependHeaderRow();
+    extraHeader.join("manufacturer", "type", "color", "capacity", "dateOfManufacture", "licencePlate");
+    HorizontalLayout buttonLayout = new HorizontalLayout();
+    buttonLayout.addComponents(newCarButton());
+    extraHeader.getCell("manufacturer").setComponent(buttonLayout);
+}
 ```     
 
 A prependHeaderRow metódussal egy új fejléc sort adunk a gridhez, majd hozzáadjuk a newCarButton metódus által visszaadott gombot. 
@@ -363,17 +363,17 @@ A prependHeaderRow metódussal egy új fejléc sort adunk a gridhez, majd hozzá
 Létrehozunk egy gombot, mely gombnyomásra példányosít egy új Car objektumot és beteszi a gridünk végére. 
     
 ```java      
-    private Button newCarButton() {
-            Button button = new Button();
-            button.setIcon(FontAwesome.PLUS);
-            button.setDescription("Új sor hozzáadása");
-            button.addClickListener(event -> {
-                Car car = new Car();
-                grid.getContainerDataSource().addItem(car);
-                grid.editItem(car);
-            });
-            return button;
-    }
+private Button newCarButton() {
+    Button button = new Button();
+    button.setIcon(FontAwesome.PLUS);
+    button.setDescription("Új sor hozzáadása");
+    button.addClickListener(event -> {
+        Car car = new Car();
+        grid.getContainerDataSource().addItem(car);
+        grid.editItem(car);
+    });
+    return button;
+}
 ```    
 
 Elindítva a programot, képesek leszünk új sorokat rögzíteni. Két problémánk maradt: a dátum mezőt töltve hibát kapunk, mivel a beírt String és a LocalDate közé nincs beállítva konverterünk. Valamint új rekord beszúrásánál az összes mezőbe a null felirat jelenik meg, ami csúnya.
