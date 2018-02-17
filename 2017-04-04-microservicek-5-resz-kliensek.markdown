@@ -6,19 +6,19 @@ az _Engine Service_ modulokat.
 
 A clients modul _build.gradle_ fájljába vegyük fel a kliensek közös függőségeit. 
     
-    
-    subprojects {
-        group = "com.zlrx.javadevzed.microservice"
-        archivesBaseName = "clients-${it.name}"
-    
-        dependencies {
-            compile 'org.springframework.cloud:spring-cloud-config-client'
-            compile 'org.springframework.cloud:spring-cloud-starter-eureka'
-        }
-    
-    }
-    
+```groovy
+subprojects {
+    group = "com.zlrx.javadevzed.microservice"
+    archivesBaseName = "clients-${it.name}"
 
+    dependencies {
+        compile 'org.springframework.cloud:spring-cloud-config-client'
+        compile 'org.springframework.cloud:spring-cloud-starter-eureka'
+    }
+
+}
+```    
+   
 Minden kliensnek szüksége lesz a spring-cloud config-client és az eureka függőségére, így megtörténhet az automatikus konfiguráció 
 és az Eureka Service-be történő regisztráció. 
 
@@ -27,28 +27,28 @@ A jar fájlok neve pedig egy _clients_ előtagot kap. Az _${it.name}_ hivatkozá
 A következő lépésben adjuk hozzá a klienseket a szülő projekthez. A _settings.gradle_ fájlba kell 
 includolni a modulokat (amennyiben nem történik meg automatikusan a modul létrehozásánál). 
     
-    
-    include 'eureka-server'
-    include 'config-server'
-    
-    include 'clients:creator-ui'
-    findProject(':clients:creator-ui')?.name = 'creator-ui'
-    
-    include 'clients:engine-service'
-    findProject(':clients:engine-service')?.name = 'engine-service'
-    
+```groovy    
+include 'eureka-server'
+include 'config-server'
+
+include 'clients:creator-ui'
+findProject(':clients:creator-ui')?.name = 'creator-ui'
+
+include 'clients:engine-service'
+findProject(':clients:engine-service')?.name = 'engine-service'
+```    
 
 Készítsük el az alap könyvtár és package struktúrát, majd hozzuk létre az alkalmazás indítását leíró osztályt. 
     
-    
-    @SpringBootApplication
-    @EnableDiscoveryClient
-    public class CreatorUiApplication {
-        public static void main(String... args) {
-            SpringApplication.run(CreatorUiApplication.class, args);
-        }
+```java    
+@SpringBootApplication
+@EnableDiscoveryClient
+public class CreatorUiApplication {
+    public static void main(String... args) {
+        SpringApplication.run(CreatorUiApplication.class, args);
     }
-    
+}
+```   
 
 Az _@EnableDiscoveryClient_ annotáció engedélyezi a kliensek automatikus regisztrációját az Eureka Serverhez. 
 Adjuk meg a _bootstrap.yml_ fájlban a konfigurációs szerver elérését. 
@@ -87,15 +87,15 @@ Ha minden elindult, az [Eureka dashboardra](http://localhost:8010) belépve megj
 
 Ismételjük meg a fenti lépéseket az Engine Service kliensre is. 
     
-    
-    @SpringBootApplication
-    @EnableDiscoveryClient
-    public class EngineServiceApplication {
-        public static void main(String... args) {
-            SpringApplication.run(EngineServiceApplication.class, args);
-        }
+```java    
+@SpringBootApplication
+@EnableDiscoveryClient
+public class EngineServiceApplication {
+    public static void main(String... args) {
+        SpringApplication.run(EngineServiceApplication.class, args);
     }
-    
+}
+```
 
 A _bootstrap.yml_ fájl: 
 
@@ -118,39 +118,40 @@ server:
 Készítsük el az Engine Service kiszolgáló osztályát. Egyelőre egy egyszerű REST klienst hozunk létre, amely statikus adatként adja 
 vissza a motorokat egy listában a default URL-en. 
     
-    
-    @RestController
-    public class EngineController {
-    
-        @RequestMapping("/")
-        public List<String> getEngines() {
-            List<String> engines = new ArrayList<>();
-            engines.add("V6");
-            engines.add("V8");
-            engines.add("V12");
-            return engines;
-        }
+```java    
+@RestController
+public class EngineController {
+
+    @RequestMapping("/")
+    public List<String> getEngines() {
+        List<String> engines = new ArrayList<>();
+        engines.add("V6");
+        engines.add("V8");
+        engines.add("V12");
+        return engines;
     }
-    
+}
+```   
 
 Térjünk vissza a Creator UI modulhoz és készítsünk egy teszt controllert, mely elkéri a motorok listáját az Engine Servicetől 
 és a böngészőben JSON formátumban kiírja a kapott adatot. Később a Creator UI egy Vaadinban írt felületet kap. 
     
-    
-    @RestController
-    public class TestController {
-    
-        @Inject
-        private DiscoveryClient discoveryClient;
-    
-        @RequestMapping("/")
-        public List<String> getCarParts() {
-            List<ServiceInstance> clients = discoveryClient.getInstances("engine-service");
-            List<String> engines = new RestTemplate().getForObject(clients.get(0).getUri(), List.class);
-            return engines;
-        }
-    
+```java    
+@RestController
+public class TestController {
+
+    @Inject
+    private DiscoveryClient discoveryClient;
+
+    @RequestMapping("/")
+    public List<String> getCarParts() {
+        List<ServiceInstance> clients = discoveryClient.getInstances("engine-service");
+        List<String> engines = new RestTemplate().getForObject(clients.get(0).getUri(), List.class);
+        return engines;
     }
+
+}
+```
 
 Az osztályba beinjektáljuk a DiscoveryClient interfacet, mely segítségével el tudjuk kérni a kliensek listáját. 
 Láthatjuk, a bootstrap.yml fájlban megadott névvel hivatkozhatunk az Engine Service-re. Ezután vesszük a listából az első klienst 
