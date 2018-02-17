@@ -53,7 +53,9 @@ Példa: A **/lotto/{id}** végpont a következő JSON objektumot adja válaszké
     }
 }
 ```
+
 Az objektumból az értékek kinyerését és ellenőrzését a keretrendszer elvégzi a megadott útvonal alapján a megadott értékekre.
+
 ```java
 @Test
 public void lottoReturnsWithExpectedIdAndWinners() {
@@ -65,6 +67,7 @@ public void lottoReturnsWithExpectedIdAndWinners() {
                     "lotto.winners.winnerId", containsOnly(23, 54));
 }
 ```
+
 [Arquillian](http://arquillian.org/)
 [Rest-Assured](http://rest-assured.io/)
 
@@ -77,6 +80,7 @@ A unit tesztek három lépésből állnak:
 1. A tesztelendő programrész inicializálása. Ezt a kódrészt hívjuk **SUT**-nak (_system under test_)
 2. A programrész végrehajtása
 3. Az eredmény kiértékelése
+
 ```java
 @Test
 public void testToLong() {
@@ -105,8 +109,10 @@ Az egységtesztek kiértékelés alapján két fő osztályba sorolhatóak:
 #### Fontosabb tesztelési szempontok
 
 ##### NE a lefedettség legyen az első
+
 >A lefedettség növelése egyszerű feladat, de ha a tesztek nem vizsgálják a SUT működésének összes lehetséges ágát, magas lefedettséggel is sok hiba maradhat a rendszerben.
 A következő példa egy 100%-ban teszt lefedett kód, még sincs megfelelően tesztelve.
+
 ```java
 public Long toLong(String str) {
     Long number = null;
@@ -116,6 +122,7 @@ public Long toLong(String str) {
     return number;
 }
 ```
+
 ```java
 @Test
 public void testToLong() {
@@ -123,6 +130,7 @@ public void testToLong() {
     assertEquals(234L, number);
 }
 ```
+
 Hiányzik a negatív ág, amikor számokon kívül más karakterek használatával hajtjuk végre a metódust.
 
 ##### Legszigorúbb vizsgálat
@@ -160,7 +168,10 @@ public Response callOuterSystem(RequestData requestData) {
     return response;
 }
 ```
-Újratervezve a metódust újrafelhasználható, könnyen tesztelhető és olvashatóbb kódot kapunk (a függőségeket persze érdemes konstruktor vagy setter használatával átadni, de a lényeg látható).
+
+Újratervezve a metódust újrafelhasználható, könnyen tesztelhető és olvashatóbb kódot kapunk (a függőségeket persze érdemes 
+konstruktor vagy setter használatával átadni, de a lényeg látható).
+
 ```java
 public OuterSystemResponse callOuterSystem(OuterSystemInterface outerSystem,RequestData requestData){
     //DO SOME OTHER WORK LIKE SET OUTERSYSTEM PROPS
@@ -197,10 +208,11 @@ A legelterjedtebb Java teszt eszközök a JUnit valamint a Mockito. Sokak által
 
 ###### Dummy
 >A teszt számára szükséges adatok szimulálása. Pl: Entitások, konfigurációk...
-```Person person=new Person("DummyPerson")```
+`Person person=new Person("DummyPerson")`
 
 ###### Fake
 >Egyszerűsített, de működő komponens. Pl: Memórai adatbázis, osztály statikus adatokkal. 
+
 ```java
 public class FakeAccountRepository implements AccountRepository {
 
@@ -216,8 +228,10 @@ public class FakeAccountRepository implements AccountRepository {
     }
 }
 ```
+
 ###### Mock/Stub
 >Adott osztályból készül objektum váz, mely viselkedését a teszhez igazítottan készíthetjük el. 
+
 ```java
 //create mock
 @Mock private DemoClass demoClass;
@@ -230,6 +244,7 @@ when(mockedList.get(0)).thenReturn("first");
 
 ###### Spy
 >Egy létező példányt wrappel, így megfigyelhetjük az objektum viselkedését. (meghívódott-e a metódus, hányszor..)
+
 ```java
 List<Integer> spyList = Mockito.spy(new ArrayList());
 spyList.add(1);
@@ -240,6 +255,7 @@ Mockito.verify(spyList).add(anyInt());
 Mutációs teszt rendszer, mely segítségével kiszűrhetők a lefedettséget növelő, de hozzáadott értékkel nem rendelkező tesztek.
 
 Az alábbi funkciót teszteljük (az egyszerűség kedvéért a 0-ra true értéket adunk vissza):
+
 ```java
 public boolean isPositive(int number) {
     if (number >= 0) {
@@ -249,7 +265,9 @@ public boolean isPositive(int number) {
     }
 }
 ```
+
 A teszteset a következő:
+
 ```java
 @Test
 public void testIsPositiveWithPositivNumber() {
@@ -263,11 +281,16 @@ public void testIsPositiveWithNegativeNumber() {
     assertFalse(shouldBeFalse);
 }
 ```
-A teszt lefedettség itt is _100%_, de hiányzik a határérték (egyenlőség vizsgálata) vizsgálata. A PIT mutáció így elbukik. A _ConditionalsBoundaryMutator_ mutációval (mely az if kifejezésben a >= jelet > jelre cseréli) a teszt továbbra is sikeres. Négy mutációból 3 _KILLED_ (ez azt jelenti, hogy a mutáció után a teszt sikertelen, tehát jó a teszt, nem verhető át) és 1 _SURVIVED_, tehát sikeres a teszt az _isPositive_ hibás eredménye ellenére.
+
+A teszt lefedettség itt is _100%_, de hiányzik a határérték (egyenlőség vizsgálata) vizsgálata. A PIT mutáció így elbukik.
+A _ConditionalsBoundaryMutator_ mutációval (mely az if kifejezésben a >= jelet > jelre cseréli) a teszt továbbra is sikeres. 
+Négy mutációból 3 _KILLED_ (ez azt jelenti, hogy a mutáció után a teszt sikertelen, tehát jó a teszt, nem verhető át) és 
+1 _SURVIVED_, tehát sikeres a teszt az _isPositive_ hibás eredménye ellenére.
 
 ![picture alt](https://github.com/zlaval/blog/blob/master/img/pit2.png "Pit result")
 
 A tényleges teljes lefedettség eléréséhez vizsgáljuk meg a határesetet:
+
 ```java
 @Test
 public void testIsPositiveWithZero() {
