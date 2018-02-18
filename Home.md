@@ -1,1 +1,1 @@
-Welcome to the blog wiki!
+Hobbi szoftverfejlesztő blog. Jó szórakozást.
