@@ -42,13 +42,13 @@ A beginTransaction jelöli a tranzakció kezdét, ha minden metódus sikeresen l
  
  Egy mozaikszó, amely a tranzakció alapköveiből áll össze. Ezek biztosítják az adatbázis integritását. 
  
- **A** tomic (elemi): Több műveletet osztatlan műveletként legyen végrehajtható. 
+ **A**tomic (elemi): Több műveletet osztatlan műveletként legyen végrehajtható. 
  
- **C** onsistency (állapot): Érvényes állapotból a tranzakció végén érvényes állapotba kerüljenek az adatok. 
+ **C**onsistency (állapot): Érvényes állapotból a tranzakció végén érvényes állapotba kerüljenek az adatok. 
  
- **I** solation (elkülönítés): A folyamatban lévő tranzakciók nem látják egymás részműveleteinek eredményeit. 
+ **I**solation (elkülönítés): A folyamatban lévő tranzakciók nem látják egymás részműveleteinek eredményeit. 
  A párhuzamosan futó tranzakciók futásának végén a rendszer állapota megfelel annak, mintha sorban hajtották volna végre őket. 
  
- **D** urability (tartósság): Ha egy tranzakció sikeresen befejeződik, az eredménye tárolásra kerül, így az adatok megmaradnak. 
+ **D**urability (tartósság): Ha egy tranzakció sikeresen befejeződik, az eredménye tárolásra kerül, így az adatok megmaradnak. 
  
  Később kitérünk a Propagáció és Izolációs szintek módosítására és hatásaira.
