@@ -575,6 +575,10 @@ A Kotlin könnyen bevezethető nyelv akár Java mellé, akár új projektben.
 
 Érdemes elolvasni a nyelv fejlesztőinek könyvét, mely részletesen tárgyalja a nyelv elemeit és 
 összehasonlítja a Java nyelvel: 
-[Kotlin in Action](https://www.manning.com/books/kotlin-in-action) 
+[Kotlin in Action](https://www.manning.com/books/kotlin-in-action)
+
+Funkcionális programozás szemszögéből: 
+[Functional Kotlin](https://www.amazon.com/Functional-Kotlin-Optimize-Programming-Techniques/dp/1788476484)
+
 
 A példák forrása megtalálható [GitHubon](https://github.com/zlaval/KotlinPresentation)
