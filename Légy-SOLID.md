@@ -21,7 +21,7 @@ public class Employee {
 }
 ```      
 
-Valamint egy SalaryCalculator osztályunk mely kiszámolja az alkalmazott havi bérét. 
+Valamint egy SalaryCalculator osztályunk, mely kiszámolja az alkalmazott havi bérét. 
     
 ```java     
 public class SalaryCalculator {
