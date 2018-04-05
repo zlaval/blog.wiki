@@ -19,7 +19,7 @@ _File- >Setting->Plugins->Browse repositories_ útvonalon megnyíló ablakban ke
 
 A telepítés után kapcsoljuk be az annotáció feldolgozást.
 
-![picture alt](https://github.com/zlaval/blog/blob/master/img/4.png "diagram")
+![picture alt](https://github.com/zlaval/blog/blob/master/img/5.png "diagram")
 
 A fejlesztőkörnyezet kész.
  
