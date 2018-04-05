@@ -15,11 +15,11 @@ dependencies {
 Mielőtt nekiállunk kódot írni, telepíteni kell a Lombok plugint és beállítani az annotáció feldolgozást. 
 _File- >Setting->Plugins->Browse repositories_ útvonalon megnyíló ablakban keressünk rá a Lombok pluginra, majd telepítsük.
 
-![picture alt](https://github.com/zlaval/blog/blob/master/img/4.png "diagram") 
+![picture alt](https://github.com/zlaval/blog/blob/master/img/lombok1.png "diagram") 
 
 A telepítés után kapcsoljuk be az annotáció feldolgozást.
 
-![picture alt](https://github.com/zlaval/blog/blob/master/img/5.png "diagram")
+![picture alt](https://github.com/zlaval/blog/blob/master/img/lombok2.png "diagram")
 
 A fejlesztőkörnyezet kész.
  
