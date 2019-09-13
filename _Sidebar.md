@@ -3,6 +3,7 @@
     * [Liquibase](https://github.com/zlaval/blog/wiki/Adatb%C3%A1zis-managel%C3%A9se-Liquibase-seg%C3%ADts%C3%A9g%C3%A9vel)
 2. **Algoritmusok és adatszerkezetek**
     * [Tail recurzió](https://github.com/zlaval/blog/wiki/Tail-recursive-f%C3%BCggv%C3%A9nyek)
+    * [Algoritmus előadás](https://github.com/zlaval/blog/wiki/Algoritmusok-el%C5%91ad%C3%A1s-anyaga)
 3. **Antipatternek**
     * [A végzet piramisa](https://github.com/zlaval/blog/wiki/Antipatternek-1-%E2%80%93-A-v%C3%A9gzet-piramisa)
 4. **Architektúra és kódolás elmélet**
