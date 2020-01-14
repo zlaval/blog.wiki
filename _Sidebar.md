@@ -45,5 +45,7 @@
 13. **Tesztelés**
     * [JEE Tesztelés előadás](https://github.com/zlaval/blog/wiki/JEE-%C3%A9s-a-tesztek---el%C5%91ad%C3%A1s-anyag)
     * [PIT](https://github.com/zlaval/blog/wiki/Mut%C3%A1ci%C3%B3s-tesztel%C3%A9s-PIT-seg%C3%ADts%C3%A9g%C3%A9vel)
+14. **Tervezési minták**
+    * [Strategy](https://github.com/zlaval/blog/wiki/Strategy-Pattern)
 
 
