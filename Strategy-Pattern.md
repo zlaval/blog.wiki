@@ -1,4 +1,4 @@
-//TODO sketch, pls return later
+//KÉSZÜL
 
 A Strategy pattern lehetővé teszi, hogy egy objektum által használt, egységbe zárt (egy típusból származó) algoritmust  futásidőben megváltoztathassunk.
 Adott egy ősosztályunk (Vehicle), melynek léteznek gyermek osztályai (Car, Bicycle,Truck..).
