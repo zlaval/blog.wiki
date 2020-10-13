@@ -127,7 +127,7 @@ public class InnerClassInitSingleton {
 }
 ```   
 
-Lehetőségünk van Enumot használni Singleton létrehozásához, de ez nem flexibilis, valamint eager inicializálódik. Egy Enum mindig Singleton. 
+Lehetőségünk van Enumot használni Singleton létrehozásához, de ez nem flexibilis. Egy Enum mindig Singleton. 
     
 ```java    
 public enum EnumSingleton {
