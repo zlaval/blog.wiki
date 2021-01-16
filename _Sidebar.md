@@ -42,6 +42,7 @@
 12. **Spring**
     * [Spring Boot példa alkalmazás](https://github.com/zlaval/blog/wiki/Spring-Boot,-egyszer%C5%B1-webalkalmaz%C3%A1s-l%C3%A9trehoz%C3%A1sa)
     * [Spring Retry](https://github.com/zlaval/blog/wiki/Spring-Retry)
+    * [Reaktív Spring Cloud Stream a gyakorlatban](https://github.com/zlaval/blog/wiki/Reakt%C3%ADv-Cloud-Stream)
 13. **Tesztelés**
     * [JEE Tesztelés előadás](https://github.com/zlaval/blog/wiki/JEE-%C3%A9s-a-tesztek---el%C5%91ad%C3%A1s-anyag)
     * [PIT](https://github.com/zlaval/blog/wiki/Mut%C3%A1ci%C3%B3s-tesztel%C3%A9s-PIT-seg%C3%ADts%C3%A9g%C3%A9vel)
