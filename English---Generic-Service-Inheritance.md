@@ -1,0 +1,1 @@
+[Read on Medium](https://zlaval.medium.com/generic-service-inheritance-in-spring-7e8028c597dc)
