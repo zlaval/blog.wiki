@@ -1,6 +1,5 @@
-1. **Archive**
-    <details>
-    <summary>Mutasd</summary>
+ <details>
+    <summary>**Archive**</summary>
     * **Adatbázis**
         * [ACID](https://github.com/zlaval/blog/wiki/ACID,-r%C3%B6viden-a-tranzakci%C3%B3kr%C3%B3l)
         * [Liquibase](https://github.com/zlaval/blog/wiki/Adatb%C3%A1zis-managel%C3%A9se-Liquibase-seg%C3%ADts%C3%A9g%C3%A9vel)
@@ -53,6 +52,8 @@
     * **Tervezési minták**
         * [Strategy](https://github.com/zlaval/blog/wiki/Strategy-Pattern)
     </details>
-2. **Spring**
+
+1. **Spring**
+2. **Microservices**
 
 
