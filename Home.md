@@ -1,1 +1,1 @@
-Hobbi szoftverfejlesztő blog. Jó szórakozást.
+Hobbi szoftverfejlesztő blog magyar nyelven. Jó szórakozást.
